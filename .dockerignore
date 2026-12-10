@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!app.py
+!extract.py
+!images.py
+!ocr.py
+!templates/
+!static/

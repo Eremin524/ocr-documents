@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Распознавание документов</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Распознавание документов</h1>
+      <p>Загрузите изображение, чтобы извлечь текст и найти суммы, даты, телефоны, email и ИНН.</p>
+    </header>
+    <form id="upload" enctype="multipart/form-data" action="{{ url_for('recognize') }}" method="post">
+      <label class="file">
+        <strong>Изображение документа</strong>
+        <input required name="image" type="file" accept="image/jpeg,image/png">
+        <small>JPG или PNG, до 8 МБ</small>
+      </label>
+      <label class="language">
+        <strong>Язык распознавания</strong>
+        <select name="mode">
+          {% for key, (title, _) in languages.items() %}
+          <option value="{{ key }}">{{ title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Распознать</button>
+    </form>
+    <p id="status" role="status"></p>
+    <div class="workspace">
+      <section id="preview" hidden>
+        <h2>Исходное изображение</h2>
+        <img id="image-preview" alt="Загруженное изображение документа">
+      </section>
+      <section id="results" hidden>
+        <h2>Найденные данные</h2>
+        <dl>
+          {% for key, label in labels.items() %}
+          <div><dt>{{ label }}</dt><dd id="{{ key }}"></dd></div>
+          {% endfor %}
+        </dl>
+        <button id="download" type="button" class="secondary">Скачать JSON</button>
+        <h2 class="text-heading">Распознанный текст</h2>
+        <pre id="recognized-text" tabindex="0"></pre>
+        <div class="actions">
+          <button id="copy" type="button" class="secondary">Копировать текст</button>
+          <button id="download-text" type="button" class="secondary">Скачать TXT</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
